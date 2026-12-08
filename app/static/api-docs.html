@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Narayan Crest — REST API Reference</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a href="/" class="wordmark">
+        <span class="wordmark-name">Narayan Crest</span>
+        <span class="wordmark-place">Thoughtful stays across Greater Noida</span>
+      </a>
+      <nav class="main-nav">
+        <a class="nav-link" href="/">Back to Room Finder</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap section-pad" style="max-width: 820px;">
+    <p class="eyebrow">REST API Reference</p>
+    <h1 style="font-family: 'Cormorant Garamond', Georgia, serif; margin-top: 0;">Narayan Crest Room Recommender Endpoints</h1>
+    <p class="muted-line" style="margin-bottom: 24px;">Live JSON endpoints powering the Greater Noida room finder.</p>
+
+    <div class="area-card" style="margin-bottom: 14px;">
+      <h3>GET /health</h3>
+      <p>Returns service status and the number of loaded Greater Noida rooms (<code>{"status":"ok","rooms_loaded":12}</code>).</p>
+    </div>
+
+    <div class="area-card" style="margin-bottom: 14px;">
+      <h3>GET /rooms</h3>
+      <p>Returns all rooms with optional query filters: <code>room_type</code>, <code>max_price</code>, and <code>min_guests</code>.</p>
+    </div>
+
+    <div class="area-card">
+      <h3>POST /recommend</h3>
+      <p>Ranks eligible rooms (0–100) from a JSON <code>GuestPreferences</code> payload (<code>guests</code>, <code>max_budget</code>, <code>strict_budget</code>, <code>preferred_room_type</code>, <code>preferred_bed_type</code>, <code>preferred_view</code>, <code>required_amenities</code>, <code>needs_workspace</code>, <code>prefers_quiet</code>, <code>top_k</code>).</p>
+    </div>
+  </main>
+</body>
+</html>

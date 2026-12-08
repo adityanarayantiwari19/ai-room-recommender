@@ -1,0 +1,32 @@
+[build]
+  publish = "app/static"
+  functions = "netlify/functions"
+
+[functions]
+  node_bundler = "esbuild"
+  included_files = ["data/rooms.json"]
+
+[[redirects]]
+  from = "/static/*"
+  to = "/:splat"
+  status = 200
+
+[[redirects]]
+  from = "/health"
+  to = "/.netlify/functions/health"
+  status = 200
+
+[[redirects]]
+  from = "/rooms"
+  to = "/.netlify/functions/rooms"
+  status = 200
+
+[[redirects]]
+  from = "/docs"
+  to = "/api-docs.html"
+  status = 200
+
+[[redirects]]
+  from = "/recommend"
+  to = "/.netlify/functions/recommend"
+  status = 200

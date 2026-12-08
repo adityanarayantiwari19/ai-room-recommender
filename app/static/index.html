@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Narayan Crest — Greater Noida Room Finder</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a href="/" class="wordmark">
+        <span class="wordmark-name">Narayan Crest</span>
+        <span class="wordmark-place">Thoughtful stays across Greater Noida</span>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary">
+        <button type="button" class="nav-link active" id="nav-recommend">Room Finder</button>
+        <button type="button" class="nav-link" id="nav-catalog">All Rooms</button>
+        <a class="nav-link" href="#neighbourhoods">Neighbourhoods</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section id="hero-band" class="hero-band">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">Greater Noida · NCR</p>
+          <h1>Stays matched to how you travel, from Expo Mart to Jaypee Greens.</h1>
+          <p class="hero-lead">
+            Choose your guest count, nightly budget, preferred view, and quietness or workspace needs to rank our 12 Greater Noida rooms by fit.
+          </p>
+          <div class="trip-strip" role="group" aria-label="Common stays">
+            <span class="strip-label">Popular stays:</span>
+            <button type="button" class="trip-chip" data-preset="expo">Expo Mart Business</button>
+            <button type="button" class="trip-chip" data-preset="golf">Jaypee Golf Weekend</button>
+            <button type="button" class="trip-chip" data-preset="family">Family Suite</button>
+            <button type="button" class="trip-chip" data-preset="transit">Pari Chowk Transit</button>
+          </div>
+        </div>
+        <figure class="hero-photo">
+          <img src="/static/images/executive.jpg" alt="Sunlit Executive Suite overlooking green golf course fairways in Greater Noida" />
+          <figcaption>Jaypee Greens · Golf-facing Executive Suite</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="view-recommend" class="wrap section-pad">
+      <form id="preferences-form" class="search-bar" aria-label="Room preference search">
+        <div class="search-primary">
+          <label class="ctrl">
+            <span class="ctrl-label">Guests</span>
+            <select id="guests" name="guests">
+              <option value="1">1 guest</option>
+              <option value="2" selected>2 guests</option>
+              <option value="3">3 guests</option>
+              <option value="4">4 guests</option>
+              <option value="5">5 guests</option>
+              <option value="6">6 guests</option>
+            </select>
+          </label>
+
+          <label class="ctrl ctrl-budget">
+            <span class="ctrl-label">Max nightly budget (₹)</span>
+            <div class="budget-inline">
+              <input type="range" id="budget-range" min="3500" max="25000" step="500" value="14000" aria-label="Maximum nightly budget slider" />
+              <input type="number" id="max_budget" name="max_budget" min="1000" max="50000" step="500" value="14000" />
+            </div>
+          </label>
+
+          <label class="ctrl">
+            <span class="ctrl-label">Room category</span>
+            <select id="preferred_room_type" name="preferred_room_type">
+              <option value="">Any category</option>
+              <option value="Standard">Standard</option>
+              <option value="Deluxe">Deluxe</option>
+              <option value="Executive Suite">Executive Suite</option>
+              <option value="Family Suite">Family Suite</option>
+              <option value="Penthouse">Penthouse</option>
+            </select>
+          </label>
+
+          <label class="ctrl">
+            <span class="ctrl-label">Preferred view</span>
+            <select id="preferred_view" name="preferred_view">
+              <option value="">Any view</option>
+              <option value="golf">Golf course</option>
+              <option value="garden">Garden</option>
+              <option value="city">City skyline</option>
+              <option value="pool">Poolside</option>
+              <option value="courtyard">Courtyard</option>
+            </select>
+          </label>
+
+          <div class="search-actions">
+            <button type="button" class="btn-outline" id="toggle-more" aria-expanded="false">More filters</button>
+            <button type="submit" class="btn-solid" id="submit-btn">Find rooms</button>
+          </div>
+        </div>
+
+        <div id="more-filters" class="more-drawer hidden">
+          <div class="drawer-row">
+            <label class="ctrl-sm">
+              <span class="ctrl-label">Bed type</span>
+              <select id="preferred_bed_type" name="preferred_bed_type">
+                <option value="">Any bed</option>
+                <option value="single">Single</option>
+                <option value="twin">Twin</option>
+                <option value="double">Double</option>
+                <option value="queen">Queen</option>
+                <option value="king">King</option>
+              </select>
+            </label>
+
+            <label class="ctrl-sm">
+              <span class="ctrl-label">Show results</span>
+              <select id="top_k" name="top_k">
+                <option value="3" selected>Top 3 rooms</option>
+                <option value="5">Top 5 rooms</option>
+                <option value="10">Up to 10 rooms</option>
+              </select>
+            </label>
+
+            <label class="check-pill">
+              <input type="checkbox" id="strict_budget" name="strict_budget" checked />
+              <span>Hide rooms above budget</span>
+            </label>
+
+            <label class="check-pill">
+              <input type="checkbox" id="needs_workspace" name="needs_workspace" />
+              <span>Dedicated work desk</span>
+            </label>
+
+            <label class="check-pill">
+              <input type="checkbox" id="prefers_quiet" name="prefers_quiet" checked />
+              <span>Quiet floor preferred</span>
+            </label>
+          </div>
+
+          <div class="amenities-drawer">
+            <span class="ctrl-label">Must-have amenities</span>
+            <div class="amenity-chips" id="amenity-grid">
+              <label class="amenity-check"><input type="checkbox" value="wifi" checked /><span>Wi-Fi</span></label>
+              <label class="amenity-check"><input type="checkbox" value="ac" checked /><span>AC</span></label>
+              <label class="amenity-check"><input type="checkbox" value="breakfast" checked /><span>Breakfast</span></label>
+              <label class="amenity-check"><input type="checkbox" value="balcony" /><span>Balcony</span></label>
+              <label class="amenity-check"><input type="checkbox" value="bathtub" /><span>Bathtub</span></label>
+              <label class="amenity-check"><input type="checkbox" value="smart_tv" /><span>Smart TV</span></label>
+              <label class="amenity-check"><input type="checkbox" value="coffee_maker" /><span>Coffee maker</span></label>
+              <label class="amenity-check"><input type="checkbox" value="gym_access" /><span>Gym access</span></label>
+            </div>
+            <button type="button" class="link-reset" id="reset-btn">Reset all preferences</button>
+          </div>
+        </div>
+      </form>
+
+      <div class="results-header">
+        <div>
+          <h2 id="summary-title">Recommended rooms in Greater Noida</h2>
+          <p id="summary-meta" class="muted-line">Loading recommendations...</p>
+        </div>
+      </div>
+
+      <div id="results-list" class="room-list"></div>
+    </section>
+
+    <section id="view-catalog" class="wrap section-pad hidden">
+      <div class="results-header catalog-head">
+        <div>
+          <h2>Complete Greater Noida Directory</h2>
+          <p class="muted-line">All 12 rooms across Knowledge Park, Jaypee Greens, Pari Chowk, Alpha, Beta, Gamma, Techzone IV, and Surajpur.</p>
+        </div>
+        <div class="catalog-controls">
+          <select id="catalog-type">
+            <option value="">All categories</option>
+            <option value="Standard">Standard</option>
+            <option value="Deluxe">Deluxe</option>
+            <option value="Executive Suite">Executive Suite</option>
+            <option value="Family Suite">Family Suite</option>
+            <option value="Penthouse">Penthouse</option>
+          </select>
+          <input type="number" id="catalog-max-price" placeholder="Max ₹ / night" min="1000" step="500" />
+          <select id="catalog-min-guests">
+            <option value="">Any occupancy</option>
+            <option value="1">1+ guests</option>
+            <option value="2">2+ guests</option>
+            <option value="3">3+ guests</option>
+            <option value="4">4+ guests</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="catalog-grid" class="directory-grid"></div>
+    </section>
+
+    <section id="neighbourhoods" class="neighbourhood-band">
+      <div class="wrap">
+        <div class="section-intro">
+          <p class="eyebrow">Local Context</p>
+          <h2>Where our rooms sit in Greater Noida</h2>
+        </div>
+        <div class="neighbourhood-grid">
+          <article class="area-card">
+            <h3>Knowledge Park II &amp; III</h3>
+            <p>Walkable or five minutes by cab to India Expo Mart &amp; Centre and Knowledge Park II Aqua Line Metro. Suited to conference travellers who need fast Wi-Fi and quiet work desks.</p>
+          </article>
+          <article class="area-card">
+            <h3>Jaypee Greens &amp; Yamuna Corridor</h3>
+            <p>Set beside the 18-hole championship golf course with quick access onto the Yamuna Expressway. Higher floors with balconies, bathtubs, and calm fairway views.</p>
+          </article>
+          <article class="area-card">
+            <h3>Pari Chowk, Alpha &amp; Surajpur</h3>
+            <p>Practical links to Pari Chowk Metro, Venice Mall, Jagat Farm market, and Surajpur Bird Sanctuary — good value rooms for short transits and family weekends.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-row">
+      <div>
+        <strong>Narayan Crest · Greater Noida</strong>
+        <p class="footer-note">Thoughtful stays across Knowledge Park, Jaypee Greens &amp; Pari Chowk · Plot 14, Greater Noida, UP 201310</p>
+      </div>
+      <div class="footer-links">
+        <a href="/docs" target="_blank" rel="noopener">Developer API (/docs)</a>
+      </div>
+    </div>
+  </footer>
+
+  <div id="room-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-card">
+      <button type="button" class="modal-close" id="modal-close" aria-label="Close room details">&times;</button>
+      <div id="modal-body"></div>
+    </div>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
